@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+:root {
+  --accent: #16a34a;
+  --accent-light: #22c55e;
+  --accent-muted: rgba(22, 163, 74, 0.08);
+  --fg-high: #111827;
+  --fg-low: #6b7280;
+  --fg-dim: #9ca3af;
+  --border-subtle: #e5e7eb;
+  --card-bg: #ffffff;
+  --page-bg: #f9fafb;
+}
+
+html {
+  font-size: clamp(15px, 0.25vw + 14.5px, 17px);
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--fg-high);
+  font-family: "Space Grotesk", system-ui, sans-serif !important;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-rendering: geometricPrecision;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace !important;
+}
