@@ -10,13 +10,16 @@ function getTimestamp() {
 
 export function generatePendingListPdf(result) {
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+  const headers = result.headers || COLUMN_HEADERS;
 
   doc.setFontSize(14);
   doc.text(`Pending Ration List - FPS ${result.fpsNo}`, 40, 40);
 
   doc.setFontSize(10);
   doc.text(
-    `Collected in ${result.olderMonth.name} ${result.olderMonth.year}, not yet collected in ${result.newerMonth.name} ${result.newerMonth.year}`,
+    result.sameMonth
+      ? `Compared earlier and later ${result.olderMonth.name} ${result.olderMonth.year} report snapshots`
+      : `Collected in ${result.olderMonth.name} ${result.olderMonth.year}, not yet collected in ${result.newerMonth.name} ${result.newerMonth.year}`,
     40, 58
   );
   doc.text(`Total Cards (${result.olderMonth.name}): ${result.totalOlder}`, 40, 74);
@@ -25,7 +28,7 @@ export function generatePendingListPdf(result) {
   doc.text(`Generated: ${new Date(result.generatedAt).toLocaleString('en-IN')}`, 40, 116);
 
   autoTable(doc, {
-    head: [COLUMN_HEADERS],
+    head: [headers],
     body: result.pendingRows,
     startY: 130,
     styles: { fontSize: 7, cellPadding: 3 },

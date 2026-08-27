@@ -15,7 +15,7 @@ import DataTable from '../components/DataTable';
 
 function FileSlot({ index, file, onPick, onRemove, disabled }) {
   const inputRef = useRef(null);
-  const label = index === 0 ? '1st Month Report' : '2nd Month Report';
+  const label = index === 0 ? 'Report 1' : 'Report 2';
 
   if (file) {
     return (
@@ -95,8 +95,6 @@ export default function ServiceDetail() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState(null);
 
-  if (!service) return <Navigate to="/" replace />;
-
   const handlePick = (index, file) => {
     setError(null);
     setFiles((prev) => {
@@ -145,6 +143,8 @@ export default function ServiceDetail() {
     if (result) generatePendingListPdf(result);
   };
 
+  if (!service) return <Navigate to="/" replace />;
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="relative overflow-hidden bg-white border-b border-gray-200">
@@ -170,7 +170,8 @@ export default function ServiceDetail() {
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 border-t-4 border-t-green-500 p-6">
             <h2 className="font-semibold text-gray-900 mb-1">Upload Reports</h2>
             <p className="text-sm text-gray-500 mb-5">
-              Upload 1st month report then 2nd month report below. You can replace any file before converting.
+              Upload two reports below. They are ordered by month, or by capture time when both belong to the same month.
+              You can replace either file before converting.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -209,7 +210,9 @@ export default function ServiceDetail() {
                 <div>
                   <h2 className="font-semibold text-gray-900">Pending Ration List</h2>
                   <p className="text-sm text-gray-500 mt-0.5">
-                    Collected in {result.olderMonth.name} {result.olderMonth.year}, not yet in {result.newerMonth.name} {result.newerMonth.year}
+                    {result.sameMonth
+                      ? `Compared earlier and later ${result.olderMonth.name} ${result.olderMonth.year} report snapshots`
+                      : `Collected in ${result.olderMonth.name} ${result.olderMonth.year}, not yet in ${result.newerMonth.name} ${result.newerMonth.year}`}
                   </p>
                 </div>
                 <div className="flex gap-2 shrink-0">
@@ -237,7 +240,7 @@ export default function ServiceDetail() {
                   <p className="text-sm text-gray-500">No pending ration cards found for this period.</p>
                 </div>
               ) : (
-                <DataTable rows={result.pendingRows} />
+                <DataTable rows={result.pendingRows} headers={result.headers} />
               )}
             </div>
           </>

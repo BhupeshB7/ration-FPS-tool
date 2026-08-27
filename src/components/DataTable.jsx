@@ -1,12 +1,12 @@
 import { COLUMN_HEADERS } from '../utils/mhtParser';
 
-export default function DataTable({ rows }) {
+export default function DataTable({ rows, headers = COLUMN_HEADERS }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200">
       <table className="min-w-full text-sm">
         <thead className="bg-green-50">
           <tr>
-            {COLUMN_HEADERS.map((header) => (
+            {headers.map((header) => (
               <th key={header} className="px-3 py-2.5 text-left font-semibold text-gray-600 whitespace-nowrap">
                 {header}
               </th>
