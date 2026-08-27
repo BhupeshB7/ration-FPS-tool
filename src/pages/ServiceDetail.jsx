@@ -200,18 +200,33 @@ export default function ServiceDetail() {
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <SummaryCard label="FPS No" value={result.fpsNo} />
-              <SummaryCard label={`${result.olderMonth.name} ${result.olderMonth.year}`} value={result.totalOlder} sub="Total Cards" />
-              <SummaryCard label={`${result.newerMonth.name} ${result.newerMonth.year}`} value={result.totalNewer} sub="Total Cards" />
-              <SummaryCard label="Pending" value={result.pendingCount} sub="Not Collected" highlight />
+              <SummaryCard
+                label={`${result.olderMonth.name} ${result.olderMonth.year}${result.sameMonth ? ' Earlier' : ''}`}
+                value={result.totalOlder}
+                sub="Total Cards"
+              />
+              <SummaryCard
+                label={`${result.newerMonth.name} ${result.newerMonth.year}${result.sameMonth ? ' Later' : ''}`}
+                value={result.totalNewer}
+                sub="Total Cards"
+              />
+              <SummaryCard
+                label={result.sameMonth ? 'New Entries' : 'Pending'}
+                value={result.pendingCount}
+                sub={result.sameMonth ? 'Not in Earlier Report' : 'Not Collected'}
+                highlight
+              />
             </div>
 
             <div className="bg-white rounded-2xl shadow-sm border border-gray-200 border-t-4 border-t-green-500 p-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
                 <div>
-                  <h2 className="font-semibold text-gray-900">Pending Ration List</h2>
+                  <h2 className="font-semibold text-gray-900">
+                    {result.sameMonth ? 'New Transactions' : 'Pending Ration List'}
+                  </h2>
                   <p className="text-sm text-gray-500 mt-0.5">
                     {result.sameMonth
-                      ? `Compared earlier and later ${result.olderMonth.name} ${result.olderMonth.year} report snapshots`
+                      ? `Found in the later ${result.olderMonth.name} ${result.olderMonth.year} snapshot, not in the earlier snapshot`
                       : `Collected in ${result.olderMonth.name} ${result.olderMonth.year}, not yet in ${result.newerMonth.name} ${result.newerMonth.year}`}
                   </p>
                 </div>
@@ -236,8 +251,14 @@ export default function ServiceDetail() {
               {result.pendingCount === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
                   <CheckCircle2 size={40} className="text-green-500" />
-                  <p className="font-semibold text-gray-900">All cards have collected!</p>
-                  <p className="text-sm text-gray-500">No pending ration cards found for this period.</p>
+                  <p className="font-semibold text-gray-900">
+                    {result.sameMonth ? 'No new transactions found' : 'All cards have collected!'}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {result.sameMonth
+                      ? 'The later report contains the same ration card numbers as the earlier report.'
+                      : 'No pending ration cards found for this period.'}
+                  </p>
                 </div>
               ) : (
                 <DataTable rows={result.pendingRows} headers={result.headers} />

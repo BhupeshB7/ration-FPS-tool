@@ -18,9 +18,14 @@ export function comparePendingRows(fileA, fileB) {
     throw new Error('Both files have the same report period and capture time. Upload two different report snapshots.');
   }
 
+  const sameMonth = keyA === keyB;
   const newerRcSet = new Set(newer.rows.map((row) => row[newer.rcIndex ?? 1]));
-  const pendingRows = older.rows
-    .filter((row) => !newerRcSet.has(row[older.rcIndex ?? 1]))
+  const olderRcSet = new Set(older.rows.map((row) => row[older.rcIndex ?? 1]));
+  const sourceRows = sameMonth ? newer.rows : older.rows;
+  const sourceRcIndex = sameMonth ? newer.rcIndex ?? 1 : older.rcIndex ?? 1;
+  const comparisonSet = sameMonth ? olderRcSet : newerRcSet;
+  const pendingRows = sourceRows
+    .filter((row) => !comparisonSet.has(row[sourceRcIndex]))
     .map((r, i) => [String(i + 1), ...r.slice(1)]);
 
   return {
@@ -31,10 +36,11 @@ export function comparePendingRows(fileA, fileB) {
     totalNewer: newer.rows.length,
     pendingCount: pendingRows.length,
     pendingRows,
-    headers: older.headers || (older.rows[0]?.length === SMART_COLUMN_HEADERS.length
-      ? SMART_COLUMN_HEADERS
-      : LEGACY_COLUMN_HEADERS),
-    sameMonth: keyA === keyB,
+    headers: (sameMonth ? newer.headers : older.headers) ||
+      ((sameMonth ? newer.rows[0] : older.rows[0])?.length === SMART_COLUMN_HEADERS.length
+        ? SMART_COLUMN_HEADERS
+        : LEGACY_COLUMN_HEADERS),
+    sameMonth,
     olderSnapshotAt: older.snapshotAt || null,
     newerSnapshotAt: newer.snapshotAt || null,
     generatedAt: Date.now(),

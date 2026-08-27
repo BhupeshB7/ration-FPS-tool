@@ -2,7 +2,7 @@ export const SERVICES = [
   {
     slug: 'pending-ration-list',
     name: 'Pending Ration List',
-    description: 'Compare two FPS transaction reports and find ration cards missing from the newer report.',
+    description: 'Compare two FPS reports and list cards missing from a newer month or newly added in a later snapshot.',
   },
 ];
 

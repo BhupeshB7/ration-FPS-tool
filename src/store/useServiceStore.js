@@ -16,6 +16,11 @@ export const useServiceStore = create(
           return { resultsBySlug: next };
         }),
     }),
-    { name: 'ration-tools-storage' }
+    {
+      name: 'ration-tools-storage',
+      version: 2,
+      // Recalculate results after changing the comparison direction for SMART snapshots.
+      migrate: () => ({ resultsBySlug: {} }),
+    }
   )
 );
