@@ -43,6 +43,7 @@ export function comparePendingRows(fileA, fileB) {
     sameMonth,
     olderSnapshotAt: older.snapshotAt || null,
     newerSnapshotAt: newer.snapshotAt || null,
+    comparisonVersion: 2,
     generatedAt: Date.now(),
   };
 }

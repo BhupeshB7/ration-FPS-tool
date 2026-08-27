@@ -87,7 +87,8 @@ export default function ServiceDetail() {
   const { slug } = useParams();
   const service = getServiceBySlug(slug);
 
-  const result = useServiceStore((state) => state.resultsBySlug[slug]);
+  const storedResult = useServiceStore((state) => state.resultsBySlug[slug]);
+  const result = storedResult?.comparisonVersion === 2 ? storedResult : null;
   const setResult = useServiceStore((state) => state.setResult);
   const clearResult = useServiceStore((state) => state.clearResult);
 
